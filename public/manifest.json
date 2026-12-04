@@ -1,0 +1,16 @@
+{
+  "name": "Spotty — Cinema Booking Intelligence",
+  "short_name": "Spotty",
+  "description": "Premium cinema ticket availability monitoring, 3D theater explorer, and seat intelligence platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0C0F",
+  "theme_color": "#C6FF3D",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Spotty — Live Seat & Cinema Radar</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #171d14 0%, #0b0c0f 55%);
+        color: #f4f2eb;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        width: 100%;
+        max-width: 390px;
+        background: rgba(19, 21, 27, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 28px 22px;
+        text-align: center;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        border-radius: 18px;
+        background: #c6ff3d;
+        color: #0b0c0f;
+        font-weight: 900;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        letter-spacing: -0.04em;
+        box-shadow: 0 0 32px rgba(198, 255, 61, 0.35);
+      }
+      h1 { font-size: 22px; margin-bottom: 8px; letter-spacing: -0.02em; }
+      p { font-size: 13px; color: #a1a1aa; line-height: 1.5; margin-bottom: 18px; }
+      .row { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+      label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #c6ff3d; font-family: monospace; }
+      input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(0,0,0,0.45);
+        color: #f4f2eb;
+        font-size: 13px;
+        outline: none;
+      }
+      input:focus { border-color: #c6ff3d; }
+      button {
+        margin-top: 6px;
+        width: 100%;
+        padding: 13px 18px;
+        border-radius: 9999px;
+        border: none;
+        background: #c6ff3d;
+        color: #0b0c0f;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .hint { font-size: 11px; color: #71717a; margin-top: 14px; line-height: 1.4; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="logo">SP</div>
+      <h1>Spotty Cinema Radar</h1>
+      <p>
+        Enter your hosted Spotty server URL (Vercel / Railway / Cloud or local LAN IP) to connect live 3D maps and seat alerts.
+      </p>
+      <div class="row">
+        <label for="serverUrl">Spotty Server URL</label>
+        <input id="serverUrl" type="url" placeholder="https://your-spotty-domain.vercel.app" />
+        <button id="connectBtn" type="button">Connect &amp; Launch Spotty</button>
+      </div>
+      <div class="hint">
+        Tip: Build with <code>CAPACITOR_SERVER_URL=https://... npm run cap:sync</code> to hardwire your production URL directly into the APK.
+      </div>
+    </div>
+    <script>
+      (function () {
+        var input = document.getElementById('serverUrl');
+        var saved = localStorage.getItem('spotty_server_url');
+        if (saved) input.value = saved;
+        document.getElementById('connectBtn').addEventListener('click', function () {
+          var val = (input.value || '').trim().replace(/\/+$/, '');
+          if (!val || (!val.startsWith('https://') && !val.startsWith('http://'))) {
+            alert('Please enter a valid http:// or https:// URL.');
+            return;
+          }
+          localStorage.setItem('spotty_server_url', val);
+          window.location.href = val;
+        });
+      })();
+    </script>
+  </body>
+</html>
+

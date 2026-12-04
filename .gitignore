@@ -25,8 +25,11 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
+# local env & sqlite database files
+.env
 .env*.local
+dev.db
+dev.db-*
 
 # vercel
 .vercel
@@ -34,3 +37,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+# IDE / Agent local folders
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# Android local signing, SDK config & build artifacts
+*.jks
+*.keystore
+/android/keystore.properties
+/android/local.properties
+/android/app/google-services.json
+/android/build/
+/android/app/build/
+/android/capacitor-cordova-android-plugins/build/
+/android/.gradle/
+/android/.kotlin/

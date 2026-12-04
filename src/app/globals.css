@@ -3,25 +3,111 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0B0C0F;
+  --foreground: #F4F2EB;
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(198, 255, 61, 0.045), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 85% 20%, rgba(146, 117, 255, 0.04), transparent 70%),
+    #0B0C0F;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+::selection {
+  background-color: #C6FF3D;
+  color: #0B0C0F;
+}
+
+/* Minimal luxury dark scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 255, 61, 0.55);
+}
+
+/* Refined editorial & luxury glass utilities (preserving class names) */
+.brutal-border {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.brutal-border-lime {
+  border: 1px solid rgba(198, 255, 61, 0.45);
+}
+.brutal-tag {
+  font-family: var(--font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 9999px;
+}
+
+.luxury-glass {
+  background: rgba(14, 16, 22, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle film grain / scanline shimmer */
+.scanline {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0, 0, 0, 0.16) 50%,
+    rgba(0, 0, 0, 0.16)
+  );
+  background-size: 100% 4px;
+}
+
+/* Dark styling for MapLibre GL cinema map controls & attribution */
+.maplibregl-canvas {
+  outline: none;
+}
+
+.maplibregl-ctrl-attrib {
+  background-color: rgba(11, 12, 16, 0.68) !important;
+  backdrop-filter: blur(8px);
+  color: rgba(244, 242, 235, 0.55) !important;
+  font-size: 9.5px !important;
+  border-top-left-radius: 8px;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: rgba(244, 242, 235, 0.75) !important;
+}
+
+.maplibregl-ctrl-attrib-button {
+  background-color: rgba(20, 22, 28, 0.85) !important;
+  filter: invert(0.85);
+}
+
+@media (max-width: 1023px) {
+  .maplibregl-ctrl-bottom-right,
+  .maplibregl-ctrl-bottom-left {
+    display: none !important;
   }
 }

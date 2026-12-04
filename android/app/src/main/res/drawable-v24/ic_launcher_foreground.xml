@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle outer radar halo ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#33C6FF3D"
+        android:strokeWidth="1.5"
+        android:pathData="M54,18 A36,36 0 1,1 53.99,18 Z" />
+    <!-- Spotty Lime Emblem Tile -->
+    <path
+        android:fillColor="#C6FF3D"
+        android:pathData="M34,27 L74,27 Q81,27 81,34 L81,74 Q81,81 74,81 L34,81 Q27,81 27,74 L27,34 Q27,27 34,27 Z" />
+    <!-- Dark Obsidian Cinema Radar Rings + Spotlight Core -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#0B0C0F"
+        android:strokeWidth="4.2"
+        android:pathData="M54,36 A18,18 0 1,1 53.99,36 Z" />
+    <path
+        android:fillColor="#0B0C0F"
+        android:pathData="M54,46 A8,8 0 1,1 53.99,46 Z" />
+    <path
+        android:fillColor="#9275FF"
+        android:pathData="M68,36 A4,4 0 1,1 67.99,36 Z" />
+</vector>
